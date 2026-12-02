@@ -1,0 +1,56 @@
+{
+  "name": "dsh-conversation-artifacts",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A left-sidebar panel that collects every conversation's artifacts into a folder named after the conversation.",
+  "license": "MIT",
+  "author": "luoweifu",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/weufuluo/dsh-conversation-artifacts.git"
+  },
+  "homepage": "https://github.com/weufuluo/dsh-conversation-artifacts#readme",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "artifacts",
+    "sidebar",
+    "sessions"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.1-0 <0.3.0-0"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

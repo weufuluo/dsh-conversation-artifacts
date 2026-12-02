@@ -1,0 +1,3 @@
+- insert:
+    - id: conversation-artifacts
+      name: 'dsh-conversation-artifacts'
